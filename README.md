@@ -11,6 +11,7 @@
 
 | Skill | 用途 |
 |---|---|
+| `doc-governance` | 按公共文档治理规范和模板，在指定项目独立初始化需求文档，并按文档职责回写、扩展文档与更新索引 |
 | `dev-router` | 显式调用时识别中大型需求的当前阶段、下一步和门禁，只加载当前阶段；默认只建议不自动执行 |
 | `start-feature` | 先从最新 pro 创建主 feat worktree，需求澄清后按确认初始化文档 |
 | `grill` | 澄清目标、范围、业务规则和可验收结果；由用户选择规模、文档和并行方式 |
@@ -79,6 +80,9 @@ python3 /Users/leslie/.codex/skills/.system/skill-creator/scripts/quick_validate
   skills/dev-router
 
 python3 /Users/leslie/.codex/skills/.system/skill-creator/scripts/quick_validate.py \
+  skills/doc-governance
+
+python3 /Users/leslie/.codex/skills/.system/skill-creator/scripts/quick_validate.py \
   skills/coding-logging-guidance
 
 python3 /Users/leslie/.codex/skills/.system/skill-creator/scripts/quick_validate.py \
@@ -127,6 +131,7 @@ python3 /Users/leslie/.codex/skills/.system/skill-creator/scripts/quick_validate
   skills/agent-desktop
 
 python3 evals/test_start_feature.py -v
+python3 evals/test_doc_governance.py -v
 
 python3 evals/run_evals.py --dry-run
 python3 evals/run_evals.py --repeat 1
@@ -139,6 +144,8 @@ python3 evals/run_evals.py --cases evals/cases-router.jsonl --repeat 3 --unassis
 两个发版 Skill 分工：`prepare-release` 负责验证与 MR 准备，`release-checklist` 负责本地材料、多轮审核及明确授权后的飞书同步。Comein 格式只维护在 `governance/comein/templates/release-checklist.md`，同步边界见 `governance/comein/release-minutes.md`；仅增改本需求 ywy 条目，不覆盖共享表或他人内容。独立测试文档已验证局部写入、插行、重复核对及非目标内容保护；多人共编无并发锁，同步需确认目标区域无人编辑。本周参考文档不修改。
 
 需求工作流先创建主 feat worktree，再运行 `grill` 对齐需求；存在需选型的可复用能力缺口时走 `grill → search-first → plan`，没有则直接交给 `plan`。用户确认推进模式后，由 `plan` 规划实现、验收标准、E2E 和并行任务。并行开发时使用 `module-breakdown.md` 模板；完整文档按需初始化，不为所有任务默认铺设。
+
+独立于需求工作流时，可显式调用 `doc-governance`：它读取同一份治理规范和模板，在指定项目按需初始化文档，也负责把已确认结论回写、扩展新文档并更新索引；不创建分支或 worktree。`start-feature` 的 `--docs`/`--init-docs` 仍用于创建 feat worktree 时的文档初始化。
 
 开发与集成完成后，按需求维度走 `review-diff → 修复/有限复审 → prepare-commit → 提交 → prepare-release`，不逐任务 Review、不做风险分级。`review-diff` 用独立上下文和已授权独立 worktree，以完整需求 diff 为入口追相关实现、调用方和契约，区分本次引入/激活与 `Pre-existing`，过滤纯 style/lint 和重复 findings；来源判定、闭环、最多三轮及内容绑定只维护在该 Skill，行为用例见 [evals/review-diff.md](evals/review-diff.md)。编译/测试仍在提交前做最小有效验证；本地能启动、连接或 mock 本次涉及的真实依赖时，完整 E2E 必须在提交前执行，部署后的环境特定 E2E 是追加门禁。代码审查、编译测试和业务验收各自留结论，不互相代替。
 

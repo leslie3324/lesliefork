@@ -1,0 +1,4 @@
+interface:
+  display_name: "文档治理"
+  short_description: "按文档治理规范和模板初始化、回写、扩展需求文档"
+  default_prompt: "使用 $doc-governance 按我的文档治理规范初始化或回写这项需求的文档；先读治理规范和模板，不要覆盖已有内容。"
